@@ -54,9 +54,4 @@ dual_hex u_dual_hex(
     .hex_out (hex_display )
 );
 
-
-
-
-
-    
 endmodule

@@ -86,7 +86,7 @@ help:
 	@echo "  distclean      - nuke build/ tree"
 	@echo ""
 	@echo "Vars:"
-	@echo "  TB=<top_module>          (default: tb_top)"
+	@echo "  TB=<top_module>          (default: tb)"
 	@echo "  DUMP=fst|vcd             (default: fst)"
 	@echo "  TIMING=1                 (enable #delays via --timing)"
 	@echo "  RUNARGS=\"+plusargs...\"   (passed to sim at runtime)"

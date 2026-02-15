@@ -40,8 +40,5 @@ ROM_RAM u_ROM_RAM(
     .hex_byte(o_hex_byte)
 );
 
-
-
-    
 endmodule
 

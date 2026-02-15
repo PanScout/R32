@@ -31,7 +31,7 @@ module ROM_RAM (
    //  Time-zero ROM preload
    // ------------------------------------------------------------------
    initial begin
-      $readmemh("/Users/mwd/Developer/HDL/RISC-V/hex/FIB.hex", ROM);
+      $readmemh("hex/FIB.hex", ROM);
    end
 
 
@@ -51,7 +51,7 @@ module ROM_RAM (
     logic [31:0] RAM [0:RAM_SIZE-1] /*verilator public_flat_rw*/ ; 
     assign hex_byte = RAM[0][7:0];
 
-   initial begin : intial_clear
+   initial begin : initial_clear
       integer k;
       for (k = 0; k < RAM_SIZE; k=k+1 ) begin
          RAM[k] = 32'd0;

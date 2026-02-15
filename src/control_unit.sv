@@ -81,7 +81,7 @@ module control_unit (
    localparam logic [2:0] LOAD_BYTE   = 3'd0;
    localparam logic [2:0] LOAD_HWORD  = 3'd1;
    localparam logic [2:0] LOAD_WORD   = 3'd2;
-   localparam logic [2:0] LOAB_BYTE_U = 3'd4;
+   localparam logic [2:0] LOAD_BYTE_U = 3'd4;
    localparam logic [2:0] LOAD_HWORD_U = 3'd5;
 
    localparam logic [2:0] BEQ  = 3'd0;
@@ -109,13 +109,10 @@ module control_unit (
          current_state <= S_IDLE;
          rs1_reg <= 0;
          rs2_reg <= 0;
-         imm_reg <= 0;
-         ALU_op_reg <= 0; 
-         data_rw_lines_reg <= 0;
-         rs1_reg <= 0;
-         rs2_reg <= 0;
          rsd_reg <= 0;
          imm_reg <= 0;
+         ALU_op_reg <= 0;
+         data_rw_lines_reg <= 0;
          effective_address_reg <= 0;
          just_branched_reg <= 0;
          error_flag_reg <= 0;
@@ -133,17 +130,14 @@ module control_unit (
         begin
             rs1_reg <= 0;
             rs2_reg <= 0;
-            imm_reg <= 0;
-            ALU_op_reg <= 0; 
-            data_rw_lines_reg <= 0;
-            rs1_reg <= 0;
-            rs2_reg <= 0;
             rsd_reg <= 0;
             imm_reg <= 0;
+            ALU_op_reg <= 0;
+            data_rw_lines_reg <= 0;
             effective_address_reg <= 0;
             just_branched_reg <= 0;
             error_flag_reg <= 0;
-        end 
+        end
 
         if (current_state == S_FETCH)
             just_branched_reg <= 0;
@@ -603,7 +597,7 @@ module control_unit (
                            error = 1;
                       endcase
                     end
-                    LOAB_BYTE_U: 
+                    LOAD_BYTE_U:
                     begin
                       case (byte_address)
                         2'b00: o_reg_write_line = { {24'b0} , i_data[7:0]}  ;
